@@ -1,140 +1,205 @@
 # AI-Lesson-Creator
 
-An end-to-end local web application that helps instructors research a topic, generate a **45-minute lesson**, independently check factual accuracy and instructional quality, make edits, save lessons, and export a final lesson and its two QC reports as PDFs.
+## About the Project
 
-This is a **local demonstration application** built with React/Vite, FastAPI, SQLite and Google's Gemini API. No public deployment or paid domain is required to run it. The user supplies their own Gemini API key.
+AI-Lesson-Creator is an AI-based web application designed to help educators create structured lessons based on a topic, learning objective and preferred duration.
+
+The application collects relevant research sources, generates lesson content using Google Gemini, and allows users to review and edit the generated material. It also includes two independent quality control checks for factual accuracy and instructional quality.
+
+Users can save their lessons, reopen them later and download the final lesson along with its quality control reports in PDF format.
 
 ## Features
 
-1. **Topic and objective:** Enter a lesson title and a measurable learning objective.
-2. **Research:** Search for relevant web articles, book listings and YouTube videos. Extract limited article text where accessible; book and video results are metadata, not full texts or transcripts.
-3. **AI lesson creation:** Generate teaching content for a 45-minute session, with exercises, knowledge checks and references.
-4. **Instructor editing:** Switch between readable Markdown preview and an editable text view. Instructors can copy QC suggestions and make their own revisions.
-5. **Two independent QC layers:**
-   - **QC1 — Research and Factual Accuracy:** factual correctness, source reliability, citation support, internal consistency and research gaps.
-   - **QC2 — Instructional Quality:** objective alignment, teaching structure, practical examples, learner engagement, lesson duration and accessibility.
-   - Each QC report includes criterion-level assessment (**Pass**, **Needs Attention** or **Not Verified**), strengths, identified issues, evidence, suggestions and limitations.
-6. **Save and reopen:** Store lessons, research and the latest QC reports in a local SQLite database.
-7. **Final preview and PDFs:** Review the lesson in-browser, then export the **saved** lesson with references or either QC report to PDF.
-8. **Two visual themes:** Lavender Bloom and Terra & Sage.
+- Automated research from websites, books and YouTube videos.
+- AI-powered lesson generation based on learning objectives.
+- Predefined lesson durations of 15, 30, 45, 60, 90 and 120 minutes.
+- Custom lesson duration between 5 and 300 minutes.
+- Editable lesson content with formatted preview.
+- Independent factual accuracy and instructional quality checks.
+- Suggestions for improving lesson content.
+- Save and reopen previously generated lessons.
+- PDF export for final lessons and QC reports.
+- Two interface themes: Lavender Bloom and Terra & Sage.
 
-## Technology
+## Technology Stack
 
-| Layer | Technology |
+| Component | Technology |
 | --- | --- |
-| Frontend | React 19, Vite 8, `react-markdown`, `remark-gfm` |
+| Frontend | React, JavaScript, CSS, Vite |
 | Backend | Python, FastAPI, Uvicorn |
-| AI | Google Gen AI SDK / Gemini (`gemini-3.5-flash-lite` in the supplied source) |
-| Research | `ddgs`, Requests, Beautiful Soup, Open Library and YouTube search |
-| Persistence | SQLite (`backend/lessons.db`, created automatically) |
-| Exports | ReportLab PDF generator |
+| AI | Google Gemini API |
+| Database | SQLite |
+| Research | DDGS, Requests, Beautiful Soup, Open Library, YouTube |
+| Content Rendering | React Markdown, Remark GFM |
+| PDF Generation | ReportLab |
+| Version Control | Git and GitHub |
 
-## Prerequisites
+## Application Workflow
 
-- Windows 10/11 (instructions below use PowerShell); macOS and Linux should work with adjusted activation commands.
-- Python **3.10+** and `pip`.
-- Node.js **22.12+** with npm (or Node.js **20.19+**).
-- An internet connection for research and AI calls.
-- A valid Google Gemini API key with access to the model configured in `backend/lesson_generator.py` and `backend/qc.py`. Model availability depends on the provider and your account.
+1. Enter the lesson title and learning objective.
+2. Select a predefined or custom lesson duration.
+3. Retrieve relevant research sources.
+4. Generate the lesson using Gemini AI.
+5. Review and edit the generated content.
+6. Run both quality control checks.
+7. Review feedback and make necessary changes.
+8. Rerun the quality checks after editing.
+9. Save and preview the final lesson.
+10. Download the lesson and QC reports as PDFs.
 
-## Installation and startup (Windows PowerShell)
+## Quality Control System
 
-Open **two separate terminals** from the project root (the directory containing `backend` and `frontend`).
+The application uses two independent quality control layers to evaluate the generated lesson.
 
-### Terminal 1 — Backend
+### QC1 - Research and Factual Accuracy
+
+- Factual correctness
+- Source reliability and relevance
+- Citation and claim support
+- Internal consistency
+- Research gaps and limitations
+
+### QC2 - Instructional Quality
+
+- Learning-objective alignment
+- Clarity and instructional structure
+- Examples and practical activities
+- Learner engagement and assessment
+- Selected lesson duration feasibility
+- Accessibility and explanation quality
+
+Both reports include an overall assessment, strengths, identified issues, supporting evidence, suggestions and limitations.
+
+Users can make changes based on the feedback and run the quality checks again.
+
+## Project Structure
+
+```text
+AI-Lesson-Creator/
+├── backend/
+│   ├── main.py
+│   ├── research.py
+│   ├── lesson_generator.py
+│   ├── qc.py
+│   ├── storage.py
+│   ├── export.py
+│   ├── requirements.txt
+│   ├── .env.example
+│   └── .gitignore
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── package.json
+│   └── vite.config.js
+├── .gitignore
+└── README.md
+```
+
+## Installation and Setup
+
+### Prerequisites
+
+- Python 3.10 or above
+- Node.js 22.12+ or 20.19+
+- npm
+- Git
+- Google Gemini API key
+- Internet connection
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/jahanvi1606-hash/AI-Lesson-Creator.git
+cd AI-Lesson-Creator
+```
+
+### 2. Backend Setup
+
+Open a terminal from the project directory and run the following commands:
 
 ```powershell
 cd backend
-py -m venv .venv
+python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Create the environment file:
+
+```powershell
 Copy-Item .env.example .env
 ```
 
-Open `backend/.env`, replace the placeholder with your own key, and save:
+Open the `.env` file inside the backend folder and add your Gemini API key:
 
-```dotenv
-GEMINI_API_KEY=your_real_gemini_api_key_here
+```env
+GEMINI_API_KEY=your_api_key_here
 ```
 
-**Never commit or share `backend/.env` or your real API key.**
-
-Start the server in that same terminal:
+Start the backend server:
 
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn main:app --reload --port 8000
 ```
 
-Useful checks:
-- Backend health: <http://127.0.0.1:8000/health>
-- Interactive API documentation: <http://127.0.0.1:8000/docs>
-- Optional AI connection check: <http://127.0.0.1:8000/test-ai> (makes a real Gemini request)
+Backend URL: http://localhost:8000
 
-### Terminal 2 — Frontend
+API Documentation: http://localhost:8000/docs
 
-```powershell
+### 3. Frontend Setup
+
+Open a separate terminal from the project directory:
+
+```bash
 cd frontend
 npm ci
 npm run dev
 ```
 
-Open the Vite URL shown in the terminal, normally <http://localhost:5173/>. Keep both terminals running while using the application.
+Open http://localhost:5173 in your browser.
 
-## How to use
+Keep both the frontend and backend servers running while using the application.
 
-1. Enter a lesson **title** and **learning objective**.
-2. Click **Research** to fetch web, book and video references. Review the collected sources and any retrieval errors.
-3. Click **Generate AI Lesson** and review the generated lesson. You can also edit the lesson directly in **Edit Text** mode.
-4. Click **Save Lesson**. The application saves the current content and research.
-5. Run **QC 1 — Factual Accuracy** and **QC 2 — Instructional Quality** separately. Review criterion-level results in the downloaded QC PDFs; the website highlights summary findings and suggestions.
-6. If needed, use **Copy suggestion for editing**, switch to **Edit Text**, revise the lesson, and rerun both QCs. QC results for an older draft should not be treated as current results.
-7. Click **Save Lesson** again to preserve the updated QC reports.
-8. Click **Preview Final Lesson** to inspect the current lesson.
-9. Download **Lesson PDF**, **QC1 PDF** and **QC2 PDF** after saving. The PDF download uses the saved database version, so save edits before exporting.
-10. Use **Saved Lessons** to reopen a lesson, including its earlier research and QC reports.
+## Example Use Cases
 
-## Manual demonstration / two test topics
+- Creating structured classroom lessons.
+- Preparing programming tutorials.
+- Designing technical training sessions and workshops.
+- Creating teaching material for different lesson durations.
+- Reviewing educational content for factual accuracy and instructional quality.
 
-Two useful demonstration cases are:
+## Data Storage and Security
 
-| Topic | Example learning objective | What to check |
-| --- | --- | --- |
-| Introduction to SQL Joins | Explain INNER, LEFT, RIGHT and FULL OUTER JOIN; combine two tables with SQL. | Source retrieval, executable examples, 45-minute pacing, both QC layers and PDF exports. |
-| HTTP Requests and Responses | Explain GET vs POST and distinguish 2xx, 4xx and 5xx status categories. | Source quality, factual accuracy, active-learning suggestions, save/reopen and reports. |
+Lessons, research references and quality control reports are stored locally using SQLite.
 
-For **each** topic, run both QC layers and export both audit PDFs. The exact audit findings may vary between Gemini calls; an empty issue list is valid only when the audit truly finds no issues. Independently review the generated lesson rather than relying on AI QC alone.
+The database is created automatically when required. API keys are stored in a separate environment file and excluded from version control.
 
-## Project structure
+Users must provide their own Gemini API key to run the application.
 
-```text
-AI-Lesson-Creator/
-├── README.md
-├── .gitignore
-├── backend/
-│   ├── .env.example          # Add your own key in a separate .env file
-│   ├── requirements.txt      # Python dependencies
-│   ├── main.py               # FastAPI endpoints
-│   ├── research.py           # Research sources
-│   ├── lesson_generator.py   # Gemini lesson generation
-│   ├── qc.py                 # Separate QC1 and QC2 prompts and rubrics
-│   ├── storage.py            # Local SQLite persistence
-│   └── export.py             # Lesson and QC PDF exports
-└── frontend/
-    ├── package.json
-    ├── package-lock.json
-    ├── public/
-    └── src/                  # React user interface
-```
+## Current Limitations
 
-## Important limitations and troubleshooting
+- Research results depend on external websites and search services.
+- Some websites may restrict content extraction.
+- Book and video references generally contain metadata rather than complete content.
+- AI-generated lessons and QC reports require human review.
+- Gemini API requests depend on model availability and usage limits.
+- PDF exports use the saved version of the lesson.
+- The application currently runs locally and does not include user authentication.
 
-- **Gemini API is required:** Without a configured key and access to the model, lesson generation and both QC layers cannot run. The system does not generate fake success results if the AI request fails.
-- **Research is network-dependent:** Some sites block extraction; search providers or YouTube result pages can change or rate-limit requests. Book and video entries generally contain metadata only.
-- **AI output needs instructor review:** Factual and pedagogical checks can miss issues or report false positives. Check source citations and correct important problems before presenting lessons.
-- **Local database:** `backend/lessons.db` is created as needed and deliberately excluded from the submission ZIP. An initial clean installation starts with no saved lessons.
-- **Startup problems:** Ensure the backend and frontend terminals are both running. If port 8000 or 5173 is busy, close the existing server or configure matching ports/CORS/API URL values before starting.
-- **PDF exports:** Exported lessons use the **saved** content; unsaved edits must be saved first. Lesson PDFs include the collected research references. QC PDFs include the evaluation criteria and recommendations.
-- **Development scope:** This project is designed for a local instructor demo; it is not a production-grade multi-user service and does not include login or an authentication system.
+## Future Improvements
 
-## Submission
+- Improved research retrieval and source verification.
+- User authentication and personalized dashboards.
+- Cloud deployment and online lesson storage.
+- Multilingual lesson generation.
+- Improved mobile responsiveness.
+- Additional document export formats.
 
-Submit either this cleaned ZIP **or** a public GitHub repository containing the same source files, plus the requested narrated screen recording. **Do not upload API keys, `.env`, virtual environments, `node_modules`, or the local SQLite database.**
+## Author
+
+**Jahanvi Srivastava**
+
+GitHub: [jahanvi1606-hash](https://github.com/jahanvi1606-hash)
