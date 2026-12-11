@@ -1,0 +1,21 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Local lesson data (created automatically)
+*.db
+*.db-shm
+*.db-wal
+# Frontend build and dependencies
+node_modules/
+dist/
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
